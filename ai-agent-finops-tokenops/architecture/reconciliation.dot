@@ -1,0 +1,6 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad=.25,fontname="Arial",label="COST DATA LINEAGE  |  FROM ATTEMPT TO OUTCOME",labelloc=t,fontsize=21];
+node [shape=box,style="rounded,filled",fontname="Arial",color="#44729C",fillcolor="#E9F1FA",margin=".16,.12"]; edge [fontname="Arial",fontsize=10,color="#39546A"];
+run [label="Attempt identity\n+ provider usage"]; rate [label="Effective price card"]; normal [label="Normalize exclusive\nbillable meters"]; ledger [label="Immutable metering\nledger"]; bill [label="FOCUS/native bill\nAccount • SKU • period",fillcolor="#FFF1D6"]; match [label="Match + investigate\nAppend adjustments",fillcolor="#FFF1D6"]; pool [label="Shared and idle\ncost allocation"]; product [label="Reconciled\nproduct cost",fillcolor="#E3F3EB"]; outcomes [label="Accepted outcomes\nIndependent validation"]; kpi [label="Cost per\naccepted outcome",fillcolor="#E3F3EB"];
+run -> normal; rate -> normal; normal -> ledger; ledger -> match; bill -> match; match -> product; pool -> product; product -> kpi; outcomes -> kpi;
+}

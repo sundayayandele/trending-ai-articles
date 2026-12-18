@@ -1,0 +1,7 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=.25, fontname="Arial", label="RESERVATION AND SETTLEMENT STATE MACHINE", labelloc=t, fontsize=21];
+node [shape=box,style="rounded,filled",fontname="Arial",color="#4B759B",fillcolor="#E9F1FA",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10,color="#39546A"];
+request [label="Authenticated attempt + budget scopes"]; check [shape=diamond,label="Policy and\natomic reserve?",fillcolor="#FFF1D6"]; denied [label="Denied / safe stop",fillcolor="#FCE8E6",color="#BC514B"]; reserved [label="RESERVED"]; dispatched [label="DISPATCHED\nDurable dispatch intent"]; release [label="RELEASED\nNo dispatch",fillcolor="#E3F3EB"]; usage [shape=diamond,label="Definitive\nusage?",fillcolor="#FFF1D6"]; unknown [label="UNKNOWN\nRetain liability",fillcolor="#FFF1D6"]; settled [label="SETTLED\nBook actual once",fillcolor="#E3F3EB"]; investigate [label="Reconcile evidence\nNo blind retry"];
+request -> check; check -> denied [label="no"]; check -> reserved [label="yes"]; reserved -> release [label="cancel before send"]; reserved -> dispatched; dispatched -> usage; usage -> settled [label="yes"]; usage -> unknown [label="missing/ambiguous"]; unknown -> investigate; investigate -> settled [label="verified charge"];
+}
