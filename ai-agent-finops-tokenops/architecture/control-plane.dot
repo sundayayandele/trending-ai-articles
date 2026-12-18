@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=.25, nodesep=.35, ranksep=.55, fontname="Arial", label="AI AGENT FINOPS + TOKENOPS  |  LOGICAL CONTROL PLANE", labelloc=t, fontsize=22];
+node [shape=box, style="rounded,filled", fillcolor="#E9F1FA", color="#44729C", fontname="Arial", fontsize=11, margin=".18,.12"];
+edge [fontname="Arial", fontsize=9, color="#39546A", arrowsize=.7];
+app [label="Business application"]; agent [label="Agent orchestrator"];
+subgraph cluster_c { label="Runtime policy and financial controls"; color="#8AB5D2"; style=rounded;
+gateway [label="Identity-aware\nmodel gateway"]; policy [label="Policy and\nroute selection"]; budget [label="Atomic reservation\nledger", fillcolor="#FFF1D6",color="#C18C34"]; broker [label="Authorized\ntool broker"]; }
+managed [label="Managed model APIs"]; private [label="Private vLLM inference"]; tools [label="Approved tools\nand retrieval"];
+subgraph cluster_f {label="Financial data plane";color="#77B5A1";style=rounded;
+events [label="Durable usage events",fillcolor="#E3F3EB",color="#458A75"]; reconcile [label="Billing reconciliation",fillcolor="#E3F3EB",color="#458A75"]; fin [label="Product cost / showback\nCost per accepted outcome",fillcolor="#E3F3EB",color="#458A75"];}
+app -> agent; agent -> gateway; agent -> broker; gateway -> policy; policy -> budget [label="reserve"]; broker -> budget [label="reserve"]; policy -> managed; policy -> private; broker -> tools;
+gateway -> events [style=dashed,label="usage"]; broker -> events [style=dashed]; agent -> events [style=dashed,label="outcome"]; events -> budget [style=dashed,label="settle"]; events -> reconcile; managed -> reconcile [style=dashed,label="invoice"]; private -> reconcile [style=dashed,label="allocated cost"]; reconcile -> fin;
+}
